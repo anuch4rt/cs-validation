@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ฟอร์มจองตั๋วกิจกรรม</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        input:invalid:not(:focus):not(:placeholder-shown), select:invalid:not(:focus):not(:placeholder-shown) {
+            border-color: red;
+        }
+        input:valid:not(:placeholder-shown), select:valid:not(:placeholder-shown) {
+            border-color: green;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+
+    <div class="bg-white p-8 rounded-lg shadow-md w-full max-w-md">
+        <h1 class="text-2xl font-bold mb-6 text-center">จองตั๋วกิจกรรม</h1>
+        <form id="bookingForm" class="space-y-4">
+            <div>
+                <label for="fullName" class="block text-sm font-medium text-gray-700">ชื่อ-นามสกุล</label>
+                <input type="text" id="fullName" name="fullName" required placeholder="ชื่อ-นามสกุล"
+                       class="mt-1 block w-full p-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500">
+                <p id="fullNameError" class="mt-1 text-red-500 text-sm hidden">กรุณากรอกชื่อ-นามสกุลให้ถูกต้อง (อย่างน้อย 2 คำ)</p>
+            </div>
+            <div>
+                <label for="phoneNumber" class="block text-sm font-medium text-gray-700">เบอร์โทรศัพท์</label>
+                <input type="tel" id="phoneNumber" name="phoneNumber" required placeholder="08xxxxxxxx"
+                       pattern="0[0-9]{9}"
+                       title="กรุณากรอกเบอร์โทรศัพท์ 10 หลัก (ขึ้นต้นด้วย 0)"
+                       class="mt-1 block w-full p-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500">
+                <p id="phoneError" class="mt-1 text-red-500 text-sm hidden">กรุณากรอกเบอร์โทรศัพท์ 10 หลักที่ขึ้นต้นด้วย 0</p>
+            </div>
+            <div>
+                <label for="ticketType" class="block text-sm font-medium text-gray-700">ประเภทตั๋ว</label>
+                <select id="ticketType" name="ticketType" required
+                        class="mt-1 block w-full p-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500">
+                    <option value="" disabled selected>เลือกประเภทตั๋ว</option>
+                    <option value="Normal">ปกติ</option>
+                    <option value="VIP">VIP</option>
+                    <option value="Premium">Premium</option>
+                </select>
+            </div>
+            <div>
+                <label for="quantity" class="block text-sm font-medium text-gray-700">จำนวนตั๋ว</label>
+                <input type="number" id="quantity" name="quantity" required min="1" max="5" value="1"
+                       class="mt-1 block w-full p-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500">
+                <p id="quantityError" class="mt-1 text-red-500 text-sm hidden">จำนวนตั๋วต้องอยู่ระหว่าง 1-5 และไม่เกิน 2 สำหรับ VIP/Premium</p>
+            </div>
+            <div>
+                <button type="submit" class="w-full py-2 px-4 bg-blue-600 text-white font-semibold rounded-md hover:bg-blue-700">
+                    จองเลย!
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <div id="successModal" class="fixed inset-0 bg-gray-600 bg-opacity-50 hidden items-center justify-center">
+        <div class="bg-white p-6 rounded-lg shadow-xl max-w-sm w-full text-center">
+            <h2 class="text-xl font-bold mb-4">จองตั๋วสำเร็จ! 🎉</h2>
+            <p id="modalMessage" class="mb-4 text-gray-700"></p>
+            <button id="closeModalBtn" class="bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700">
+                ตกลง
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const bookingForm = document.getElementById('bookingForm');
+        const fullNameInput = document.getElementById('fullName');
+        const phoneNumberInput = document.getElementById('phoneNumber');
+        const ticketTypeInput = document.getElementById('ticketType');
+        const quantityInput = document.getElementById('quantity');
+        const fullNameError = document.getElementById('fullNameError');
+        const quantityError = document.getElementById('quantityError');
+        const successModal = document.getElementById('successModal');
+        const modalMessage = document.getElementById('modalMessage');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+
+        bookingForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            let isValid = true;
+            
+            // Validation: Full Name (at least 2 words)
+            const nameParts = fullNameInput.value.trim().split(/\s+/);
+            if (nameParts.length < 2) {
+                fullNameError.classList.remove('hidden');
+                isValid = false;
+            } else {
+                fullNameError.classList.add('hidden');
+            }
+
+            // Validation: Quantity based on Ticket Type
+            const ticketType = ticketTypeInput.value;
+            const quantity = parseInt(quantityInput.value);
+            if ((ticketType === 'VIP' || ticketType === 'Premium') && quantity > 2) {
+                quantityError.textContent = 'ตั๋ว VIP/Premium จองได้ไม่เกิน 2 ใบ';
+                quantityError.classList.remove('hidden');
+                isValid = false;
+            } else if (quantity < 1 || quantity > 5) {
+                quantityError.textContent = 'จำนวนตั๋วต้องอยู่ระหว่าง 1 ถึง 5';
+                quantityError.classList.remove('hidden');
+                isValid = false;
+            } else {
+                quantityError.classList.add('hidden');
+            }
+
+            // If all validations pass
+            if (isValid && bookingForm.checkValidity()) {
+                modalMessage.innerHTML = `จำนวน: ${quantity} ใบ<br>ประเภท: ${ticketTypeInput.options[ticketTypeInput.selectedIndex].text}`;
+                successModal.classList.remove('hidden');
+                successModal.classList.add('flex');
+            }
+        });
+
+        closeModalBtn.addEventListener('click', function() {
+            successModal.classList.add('hidden');
+            successModal.classList.remove('flex');
+            bookingForm.reset(); // Reset form
+        });
+    </script>
+</body>
+</html>

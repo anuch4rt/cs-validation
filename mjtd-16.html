@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>คำร้องขอโอนย้ายสาขาวิชาต่างคณะ (มจธ.16)</title>
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'TH Sarabun New', Arial, sans-serif;
+            font-size: 15pt;
+            background-color: #f0f0f0;
+            min-height: 100vh;
+        }
+        .container {
+            background: #fff;
+            margin: 0 auto;
+            box-shadow: 0 0 5px rgba(0,0,0,0.1);
+            border: 1px solid #ccc;
+            /* A4 size: 210mm x 297mm */
+            width: 210mm;
+            min-height: 297mm;
+            max-width: 100vw;
+            padding: 24mm 18mm 18mm 18mm;
+            box-sizing: border-box;
+        }
+        .header {
+            display: flex;
+            flex-direction: row;
+            align-items: flex-start;
+            border-bottom: 2px solid #000;
+            padding-bottom: 10px;
+            margin-bottom: 18px;
+        }
+        .header img {
+            height: 80px;
+            margin-right: 20px;
+        }
+        .header-title {
+            flex: 1;
+            text-align: center;
+        }
+        .header-title h1 {
+            font-size: 1.4em;
+            margin: 0;
+            font-weight: bold;
+        }
+        .header-title p {
+            font-size: 1em;
+            margin: 0;
+        }
+        .document-id {
+            font-weight: bold;
+            font-size: 1em;
+            text-align: right;
+            min-width: 80px;
+        }
+        .form-section {
+            margin-bottom: 18px;
+        }
+        .form-section h2 {
+            font-size: 1.1em;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        .input-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .input-group label {
+            white-space: nowrap;
+            margin-right: 8px;
+            font-size: 1em;
+        }
+        .input-group input[type="text"],
+        .input-group input[type="tel"],
+        .input-group textarea,
+        .input-group select {
+            font-size: 1em;
+            border: none;
+            border-bottom: 1px solid #000;
+            background: transparent;
+            padding: 2px 4px;
+            margin-right: 12px;
+            min-width: 80px;
+            outline: none;
+        }
+        .input-group textarea {
+            min-width: 180px;
+            resize: vertical;
+            border: 1px solid #ccc;
+            background: #f9f9f9;
+            border-radius: 3px;
+            padding: 4px 6px;
+            margin-right: 12px;
+        }
+        .input-group .checkbox-group {
+            display: flex;
+            align-items: center;
+            margin-right: 15px;
+        }
+        .input-group .checkbox-group label {
+            margin: 0 10px 0 3px;
+            font-size: 1em;
+        }
+        .input-group input[type="radio"], .input-group input[type="checkbox"] {
+            margin-left: 10px;
+            margin-right: 2px;
+        }
+        .signature-area {
+            margin-top: 30px;
+            text-align: right;
+        }
+        .signature-line {
+            display: inline-block;
+            width: 250px;
+            border: none;
+            border-bottom: 1px solid #000;
+            background: transparent;
+            font-size: 1em;
+            padding: 2px 5px;
+            margin-bottom: 3px;
+            margin-top: 5px;
+        }
+        .signature-text {
+            font-size: 0.95em;
+            margin-top: 2px;
+        }
+        .condition-list {
+            margin-left: 30px;
+            margin-top: 8px;
+            font-size: 0.95em;
+            list-style-type: disc;
+        }
+        .condition-list li {
+            margin-bottom: 3px;
+        }
+        .gpa-condition, .credits-condition {
+            font-weight: bold;
+            text-decoration: underline;
+        }
+        .page-nav {
+            text-align: center;
+            margin-top: 25px;
+        }
+        .page-nav button {
+            padding: 8px 20px;
+            background: #007bff;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            font-size: 1em;
+            cursor: pointer;
+            margin: 0 10px;
+        }
+        .page-nav button:hover {
+            background: #0056b3;
+        }
+        .signature-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            margin-bottom: 20px;
+        }
+        .signature-table td {
+            border: 1px solid #ccc;
+            vertical-align: top;
+            padding: 10px;
+            width: 50%;
+            box-sizing: border-box;
+        }
+        .note-section {
+            margin-top: 20px;
+            font-size: 0.95em;
+        }
+        .note-section h3 {
+            margin-bottom: 5px;
+            font-size: 1em;
+            font-weight: bold;
+        }
+        .note-section ul {
+            margin: 0 0 0 20px;
+            padding: 0;
+        }
+        .note-section li {
+            margin-bottom: 3px;
+        }
+        @media print {
+            html, body {
+                background: #fff !important;
+            }
+            .container {
+                box-shadow: none;
+                border: none;
+                margin: 0;
+                padding: 0 0 0 0;
+                width: 210mm;
+                min-height: 297mm;
+                max-width: none;
+            }
+            .page-nav {
+                display: none;
+            }
+        }
+        /* Responsive for mobile */
+        @media (max-width: 900px) {
+            .container {
+                width: 100vw;
+                min-width: unset;
+                max-width: 100vw;
+                padding: 10px 2vw;
+            }
+            .header {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            .header img {
+                margin-bottom: 10px;
+            }
+            .signature-line {
+                width: 100%;
+                min-width: 120px;
+            }
+            .input-group {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .input-group label {
+                margin-bottom: 2px;
+            }
+            .input-group input, .input-group textarea, .input-group select {
+                margin-bottom: 8px;
+                width: 100% !important;
+                min-width: 0;
+            }
+            .input-group .checkbox-group {
+                margin-bottom: 8px;
+            }
+            .signature-table td {
+                width: 100% !important;
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="page1">
+            <div class="header">
+                <img src="MJU_LOGO.svg.png" alt="MJU Logo">
+                <div class="header-title">
+                    <h1>คำร้องขอโอนย้ายสาขาวิชาต่างคณะ</h1>
+                    <p>สำหรับหลักสูตร 4 ปี และหลักสูตร 4 ปีเทียบเข้าเรียน (2 ปี)</p>
+                </div>
+                <div class="document-id">มจธ 16</div>
+            </div>
+            <form id="transferForm" autocomplete="off">
+                <div class="input-group" style="justify-content: space-between;">
+                    <label><strong>เรื่อง</strong> ขอโอนย้ายสาขาวิชาต่างคณะ</label>
+                    <div style="flex:1; text-align: right;">
+                        <label for="writtenAt">เขียนที่</label>
+                        <input type="text" id="writtenAt" class="signature-line" style="width:160px;">
+                    </div>
+                </div>
+                <div class="input-group" style="justify-content: flex-end;">
+                    <label for="date">วันที่</label>
+                    <input type="text" id="date" class="signature-line" style="width:60px;">
+                    <label for="month">เดือน</label>
+                    <input type="text" id="month" class="signature-line" style="width:100px;">
+                    <label for="year">พ.ศ.</label>
+                    <input type="text" id="year" class="signature-line" style="width:80px;">
+                </div>
+                <div class="form-section">
+                    <div class="input-group">
+                        <label><strong>เรียน</strong> คณบดีคณะ</label>
+                        <span style="flex:0"></span>
+                        <label>(คณะใหม่)</label>
+                        <input type="text" id="transferToFaculty" class="signature-line" style="width:200px;">
+                    </div>
+                    <div class="input-group">
+                        <label><strong>สิ่งที่ส่งมาด้วย</strong> ใบรายงานผลการศึกษา</label>
+                    </div>
+                </div>
+                <div class="form-section">
+                    <div class="input-group">
+                        <label>ข้าพเจ้า</label>
+                        <div class="checkbox-group">
+                            <input type="radio" id="mr" name="title" value="นาย">
+                            <label for="mr">นาย</label>
+                            <input type="radio" id="mrs" name="title" value="นาง">
+                            <label for="mrs">นาง</label>
+                            <input type="radio" id="miss" name="title" value="นางสาว">
+                            <label for="miss">นางสาว</label>
+                        </div>
+                        <label for="fullName">ชื่อ-นามสกุล</label>
+                        <input type="text" id="fullName" name="fullName" required class="signature-line" style="width:180px;">
+                    </div>
+                    <div class="input-group">
+                        <label for="studentId">รหัสนักศึกษา</label>
+                        <input type="text" id="studentId" name="studentId" required pattern="[0-9]{10}" title="กรุณากรอกรหัสนักศึกษา 10 หลัก" class="signature-line" style="width:120px;">
+                        <label for="phoneNumber">โทรศัพท์มือถือ</label>
+                        <input type="tel" id="phoneNumber" name="phoneNumber" required pattern="0[0-9]{9}" title="กรุณากรอกเบอร์โทรศัพท์ 10 หลัก (ขึ้นต้นด้วย 0)" class="signature-line" style="width:140px;">
+                    </div>
+                    <div class="input-group">
+                        <label>หลักสูตร</label>
+                        <div class="checkbox-group">
+                            <input type="radio" id="bachelor4" name="program" value="4 ปี">
+                            <label for="bachelor4">4 - 5 ปี</label>
+                            <input type="radio" id="bachelor2" name="program" value="2 ปี (เทียบเข้า)">
+                            <label for="bachelor2">4 ปีเทียบเข้าเรียน (2ปี)</label>
+                            <input type="radio" id="normal" name="semester" value="ปกติ">
+                            <label for="normal">ภาคปกติ</label>
+                            <input type="radio" id="international" name="semester" value="สมทบ">
+                            <label for="international">ภาคสมทบ</label>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label for="currentMajor">สาขาวิชา</label>
+                        <input type="text" id="currentMajor" name="currentMajor" required class="signature-line" style="width:160px;">
+                        <label for="currentFaculty">คณะ</label>
+                        <input type="text" id="currentFaculty" name="currentFaculty" required class="signature-line" style="width:160px;">
+                    </div>
+                    <div class="input-group">
+                        <label for="transferMajor">มีความประสงค์จะขอโอนย้ายไปสาขาวิชา</label>
+                        <input type="text" id="transferMajor" name="transferMajor" required class="signature-line" style="width:180px;">
+                        <label for="reason">เนื่องจาก</label>
+                        <input type="text" id="transferMajor" name="transferMajor" required class="signature-line" style="width:180px;">
+                    </div>
+                </div>
+                <div class="form-section">
+                    <p>ทั้งนี้ ข้าพเจ้ามีคุณสมบัติครบถ้วนในการขอโอนย้ายสาขาวิชาฯ ดังนี้ คือ</p>
+                    <h2>หลักสูตร 4 ปีเทียบเข้าเรียน (2 ปี)</h2>
+                    <ul class="condition-list">
+                        <li>ได้ศึกษาตามแผนการศึกษาในสาขาวิชาเดิมมาแล้วไม่น้อยกว่า <span class="gpa-condition">1 ภาคการศึกษาปกติ</span></li>
+                        <li>มีหน่วยกิตสะสมไม่น้อยกว่า <span class="gpa-condition">18</span> หน่วยกิต และมีแต้มระดับคะแนนเฉลี่ยสะสมไม่น้อยกว่า <span class="gpa-condition">2.00</span></li>
+                    </ul>
+                    <h2>หลักสูตร 4 ปี</h2>
+                    <ul class="condition-list">
+                        <li>ได้ศึกษาตามแผนการศึกษาในสาขาวิชาเดิมมาแล้วไม่น้อยกว่า <span class="gpa-condition">2 ภาคการศึกษาปกติ</span></li>
+                        <li>มีหน่วยกิตสะสมไม่น้อยกว่า <span class="gpa-condition">30</span> หน่วยกิต และมีแต้มระดับคะแนนเฉลี่ยสะสมไม่น้อยกว่า <span class="gpa-condition">2.00</span></li>
+                    </ul>
+                </div>
+                <p>และยื่นคำร้องโอนย้ายสาขาวิชาภายในขณะที่ยังเป็นนักศึกษา</p>
+                <p>จึงเรียนมาเพื่อโปรดพิจารณาอนุมัติ</p>
+                <div class="signature-area">
+                    <p>ขอแสดงความนับถือ</p>
+                    <input type="text" id="studentSignature" class="signature-line" placeholder="ลงชื่อนักศึกษา">
+                    <div class="signature-text">
+                        (<input type="text" id="studentNameText" class="signature-line" style="width:180px;" placeholder="ชื่อ-นามสกุลนักศึกษา">)
+                    </div>
+                    <div class="signature-text">นักศึกษา</div>
+                </div>
+            </form>
+            <div class="page-nav">
+                <button onclick="goToPage(2)">ถัดไป</button>
+            </div>
+        </div>
+        <div id="page2" style="display:none;">
+            <div class="header">
+                <div class="document-id">มจธ 16 หน้า 2</div>
+            </div>
+            <form id="transferFormPage2">
+                <table class="signature-table">
+                    <tbody>
+                        <tr>
+                            <td colspan="2">ความเห็นชอบของสาขาวิชาเดิม</td>
+                            <td colspan="2">ความเห็นของสาขาวิชาที่จะรับโอนย้าย</td>
+                        </tr>
+                        <tr>
+                            <td colspan="2">
+                                <p>(2)ความเห็นอาจารย์ที่ปรึกษา</p>
+                                <input type="text" id="programChairOld" class="signature-line" placeholder="กรอกความเห็น" style="width:90%;">
+                                <div style="text-align: center;">
+                                    <input type="text" id="programChairOldSignature" class="signature-line" placeholder="ลงชื่อ">
+                                    <div class="signature-text">
+                                        (<input type="text" id="programChairOldName" class="signature-line" style="width:120px;" placeholder="ชื่อ-นามสกุล">)
+                                    </div>
+                                    <div class="signature-text">อาจารย์ที่ปรึกษา</div>
+                                    <div class="signature-text">
+                                        วันที่ <input type="text" class="signature-line" style="width:40px;"> / <input type="text" class="signature-line" style="width:60px;"> / <input type="text" class="signature-line" style="width:60px;">
+                                    </div>
+                                </div>
+                            </td>
+                            <td colspan="2">
+                                <p>(3)ความเห็นประธานกรรมการบริหารหลักสูตร</p>
+                                <input type="text" id="deanNew" class="signature-line" placeholder="กรอกความเห็น" style="width:90%;">
+                                <div style="text-align: center;">
+                                    <input type="text" id="deanNewSignature" class="signature-line" placeholder="ลงชื่อ">
+                                    <div class="signature-text">
+                                        (<input type="text" id="deanNewName" class="signature-line" style="width:120px;" placeholder="ชื่อ-นามสกุล">)
+                                    </div>
+                                    <div class="signature-text">ประธานกรรมการบริหารหลักสูตร</div>
+                                    <div class="signature-text">
+                                        วันที่ <input type="text" class="signature-line" style="width:40px;"> / <input type="text" class="signature-line" style="width:60px;"> / <input type="text" class="signature-line" style="width:60px;">
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="2">
+                                <p>(4)ความเห็นคณบดีคณะ</p>
+                                <div class="checkbox-group">
+                                    <input type="radio" id="approve1" name="approve1" value="เห็นชอบ">
+                                    <label for="approve1">อนุมัติ</label>
+                                    <input type="radio" id="disapprove1" name="approve1" value="ไม่เห็นชอบ">
+                                    <label for="disapprove1">ไม่อนุมัติ</label>
+                                </div>
+                                <textarea id="deanOldComment" class="signature-line" style="width:95%; height:30px;" placeholder="เพิ่มเติม (ถ้ามี)"></textarea>
+                                <div style="text-align: center;">
+                                    <input type="text" id="deanOldSignature" class="signature-line" placeholder="ลงชื่อ">
+                                    <div class="signature-text">
+                                        (<input type="text" id="deanOldName" class="signature-line" style="width:120px;" placeholder="ชื่อ-นามสกุล">)
+                                    </div>
+                                    <div class="signature-text">คณบดีคณะ</div>
+                                    <div class="signature-text">
+                                        วันที่ <input type="text" class="signature-line" style="width:40px;"> / <input type="text" class="signature-line" style="width:60px;"> / <input type="text" class="signature-line" style="width:60px;">
+                                    </div>
+                                </div>
+                            </td>
+                            <td colspan="2">
+                                <p>(5)งานรับรายได้ กองคลัง ชั้น 1 สำนักงานอธิการบดี</p>
+                                <p>ได้เข้ารับชำระเงินค่าโอน 500 บาท เป็นที่เรียบร้อยแล้ว และได้ออกใบเสร็จรับเงินเล่มที่ <input type="text" class="signature-line" style="width:80px;"> เลขที่ <input type="text" class="signature-line" style="width:80px;"></p>
+                                <div style="text-align: center;">
+                                    <input type="text" id="financeOfficerSignature" class="signature-line" placeholder="ลงชื่อ">
+                                    <div class="signature-text">
+                                        (<input type="text" id="financeOfficerName" class="signature-line" style="width:120px;" placeholder="ชื่อ-นามสกุล">)ผู้รับเงิน นักวิชาการเงินและบัญชี
+                                    </div>
+                                    <div class="signature-text">
+                                        วันที่ <input type="text" class="signature-line" style="width:40px;"> / <input type="text" class="signature-line" style="width:60px;"> / <input type="text" class="signature-line" style="width:60px;">
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="2">
+                                <p>(6)ความเห็นผู้อำนวยการสำนักบริหารและพัฒนาวิชาการ</p>
+                                <input type="text" id="academicAffairsDirectorComment" class="signature-line" placeholder="กรอกความเห็น" style="width:90%;">
+                                <div style="text-align: center;">
+                                    <input type="text" id="academicAffairsDirectorSignature" class="signature-line" placeholder="ลงชื่อ">
+                                    <div class="signature-text">
+                                        (<input type="text" id="academicAffairsDirectorName" class="signature-line" style="width:120px;" placeholder="ชื่อ-นามสกุล">)
+                                    </div>
+                                    <div class="signature-text">ผู้อำนวยการสำนักบริหารและพัฒนาวิชาการ</div>
+                                    <div class="signature-text">
+                                        วันที่ <input type="text" class="signature-line" style="width:40px;"> / <input type="text" class="signature-line" style="width:60px;"> / <input type="text" class="signature-line" style="width:60px;">
+                                    </div>
+                                </div>
+                            </td>
+                            <td colspan="2">
+                                <p>(7)ความเห็นหัวหน้ากลุ่มภารกิจทะเบียนเรียนฯ</p>
+                                <input type="text" id="registrarHeadComment" class="signature-line" placeholder="กรอกความเห็น" style="width:90%;">
+                                <div style="text-align: center;">
+                                    <input type="text" id="registrarHeadSignature" class="signature-line" placeholder="ลงชื่อ">
+                                    <div class="signature-text">
+                                        (<input type="text" id="registrarHeadName" class="signature-line" style="width:120px;" placeholder="ชื่อ-นามสกุล">)
+                                    </div>
+                                    <div class="signature-text">หัวหน้ากลุ่มภารกิจทะเบียนเรียน ประมวลผลฯ</div>
+                                    <div class="signature-text">
+                                        วันที่ <input type="text" class="signature-line" style="width:40px;"> / <input type="text" class="signature-line" style="width:60px;"> / <input type="text" class="signature-line" style="width:60px;">
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="4">
+                                <p>(8) สำหรับเจ้าหน้าที่สำนักการ</p>
+                                <p>ดำเนินการย้ายสาขาวิชาในทะเบียนเรียบร้อยแล้ว</p>
+                                <p>รหัสนักศึกษาใหม่คือ <input type="text" class="signature-line" style="width:180px;"></p>
+                                <div style="text-align: center;">
+                                    <input type="text" id="registrarOfficerSignature" class="signature-line" placeholder="ลงชื่อ">
+                                    <div class="signature-text">
+                                        (<input type="text" id="registrarOfficerName" class="signature-line" style="width:120px;" placeholder="ชื่อ-นามสกุล">)
+                                    </div>
+                                    <div class="signature-text">ตำแหน่ง นักวิชาการศึกษา</div>
+                                    <div class="signature-text">
+                                        วันที่ <input type="text" class="signature-line" style="width:40px;"> / <input type="text" class="signature-line" style="width:60px;"> / <input type="text" class="signature-line" style="width:60px;">
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="note-section">
+                    <h3>หมายเหตุ</h3>
+                    <ul>
+                        <li>การโอนย้ายสาขาวิชาภายในคณะและต่างคณะจะกระทำได้เพียงครั้งเดียว</li>
+                        <li>การยื่นคำร้องขอโอนย้ายสาขาวิชาภายในคณะและต่างคณะที่ได้อนุมัติแล้ว จะต้องยื่นที่กลุ่มภารกิจทะเบียนเรียนประมวลผลและรับเข้าฯ สำนักบริหารและพัฒนาวิชาการ ก่อนวันสิ้นสุดภาคเรียนที่ขอโอนย้าย <b>ไม่น้อยกว่า 4 สัปดาห์</b></li>
+                        <li>นักศึกษาที่จะขอโอนย้ายสาขาวิชาต่างคณะ จะต้องมีระดับคะแนนเฉลี่ยสะสมในวิชาเฉพาะของคณะการศึกษาและมีเครื่องหมายถูก ตั้งแต่หลักสูตร 4 ปี เทียบเข้าเรียน (2ปี) จะต้องได้ศึกษาตามแผนการศึกษาในสาขาวิชาเดิมมาแล้ว <b>ไม่น้อยกว่า 2 ภาคการศึกษาปกติ</b></li>
+                        <li><b>หลักสูตร 4 ปี</b> จะต้องมีระดับคะแนนเฉลี่ยสะสมที่ขอโอนย้าย <b>ไม่น้อยกว่า 4 ภาคการศึกษาปกติ</b></li>
+                    </ul>
+                </div>
+            </form>
+            <div class="page-nav">
+                <button onclick="goToPage(1)">ย้อนกลับ</button>
+                <button onclick="submitForm()">ยื่นคำร้อง</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        function goToPage(pageNumber) {
+            const page1 = document.getElementById('page1');
+            const page2 = document.getElementById('page2');
+            if (pageNumber === 1) {
+                page1.style.display = 'block';
+                page2.style.display = 'none';
+            } else if (pageNumber === 2) {
+                const transferForm = document.getElementById('transferForm');
+                const studentIdInput = document.getElementById('studentId');
+                if (transferForm.checkValidity() && studentIdInput.value.length === 10) {
+                    page1.style.display = 'none';
+                    page2.style.display = 'block';
+                } else {
+                    alert('กรุณากรอกข้อมูลในหน้า 1 ให้ครบถ้วนและถูกต้องก่อน');
+                    transferForm.reportValidity();
+                }
+            }
+        }
+        function submitForm() {
+            const transferFormPage2 = document.getElementById('transferFormPage2');
+            if (transferFormPage2.checkValidity()) {
+                alert('คำร้องถูกส่งเรียบร้อยแล้ว!');
+            } else {
+                alert('กรุณากรอกข้อมูลในหน้า 2 ให้ครบถ้วน');
+                transferFormPage2.reportValidity();
+            }
+        }
+    </script>
+</body>
+</html>
